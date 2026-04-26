@@ -1,0 +1,13 @@
+# AKC3 section .htaccess
+RewriteEngine On
+RewriteBase /rnsp2/akc3/
+
+# Skip real files and directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^fixtures/?$ fixtures.php [L]
+RewriteRule ^results/?$ results.php [L]
+RewriteRule ^([a-z0-9\-_]+)/?$ $1.php [L]
+

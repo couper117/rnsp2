@@ -1,0 +1,554 @@
+/* ================================================================
+   AMASHURI KAGAME CUP — Admin Panel Stylesheet
+   Theme: Clean Light | Professional | Fully Responsive
+   
+   TABLE OF CONTENTS:
+   1. CSS Variables & Reset
+   2. Layout (Wrapper)
+   3. Sidebar Navigation
+   4. Main Area & Topbar
+   5. Page Content
+   6. Stat Cards (Dashboard)
+   7. Quick Actions
+   8. Table Widget
+   9. Form Card & Inputs
+   10. Buttons
+   11. Alerts & Notices
+   12. Badges
+   13. Breadcrumb
+   14. Upload Zone (CSV Import)
+   15. Tabs
+   16. Rich Text Editor
+   17. Settings Page
+   18. Info Box
+   19. Responsive Breakpoints
+   ================================================================ */
+
+/* ── 1. CSS VARIABLES & RESET ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Brand */
+  --gold:     #C8952B;
+  --gold-lt:  #E4AF4E;
+  --gold-dk:  #9A6F1A;
+  --gold-bg:  #FDF7EB;  /* very light gold for backgrounds */
+
+  /* Navy — sidebar and primary UI */
+  --navy:     #1C3557;
+  --navy2:    #25487A;
+  --navy-bg:  #EAF0F8;  /* light blue tint for avatar bg etc. */
+
+  /* Status colours */
+  --green:    #1A7A3C;
+  --green-bg: #E5F4EC;
+  --red:      #C0392B;
+  --red-bg:   #FDECEA;
+
+  /* Neutrals — light theme */
+  --white:    #FFFFFF;
+  --body-bg:  #F0F4FA;  /* page background */
+  --card-bg:  #FFFFFF;  /* card / panel background */
+  --border:   #DCE4F0;  /* standard border */
+  --border2:  #C4D0E3;  /* stronger border for inputs */
+
+  /* Grey scale */
+  --g50:  #F8FAFC;
+  --g100: #EEF2F8;
+  --g200: #DCE4F0;
+  --g300: #BCC9DC;
+  --g400: #8FA3BC;
+  --g500: #607593;
+  --g600: #435C78;
+  --g700: #2A3F58;
+  --g900: #152335;
+
+  /* Layout */
+  --sw:  252px;   /* sidebar width */
+  --hw:  62px;    /* topbar height */
+  --r:   8px;
+  --r2:  12px;
+  --r3:  18px;
+  --tr:  .2s ease;
+
+  /* Fonts */
+  --fd: 'Oswald', sans-serif;   /* display / labels */
+  --fb: 'Inter',  sans-serif;   /* body / forms */
+
+  /* Shadows */
+  --sh:  0 1px 4px rgba(20,40,80,.06), 0 2px 10px rgba(20,40,80,.05);
+  --sh2: 0 4px 20px rgba(20,40,80,.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--fb);
+  background: var(--body-bg);
+  color: var(--g700);
+  overflow-x: hidden;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+a   { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+ul  { list-style: none; }
+input, select, textarea, button { font-family: var(--fb); }
+
+/* Custom scrollbar — thin and subtle */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--g300); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--g400); }
+
+/* ── 2. LAYOUT ────────────────────────────────────────────────── */
+/* Flex wrapper: sidebar on left, main content on right */
+.aw { display: flex; min-height: 100vh; }
+
+/* ── 3. SIDEBAR NAVIGATION ───────────────────────────────────── */
+.sb {
+  width: var(--sw);
+  background: var(--navy);        /* deep navy sidebar */
+  position: fixed; top: 0; bottom: 0; left: 0;
+  display: flex; flex-direction: column;
+  overflow-y: auto; overflow-x: hidden;
+  z-index: 500;
+  /* Slide-in animation on mobile */
+  transition: transform .26s cubic-bezier(.4,0,.2,1), box-shadow .26s ease;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.1) transparent;
+}
+.sb::-webkit-scrollbar       { width: 4px; }
+.sb::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 4px; }
+
+/* Brand area at top of sidebar */
+.sb-brand {
+  padding: 18px 16px 15px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 11px;
+}
+.sb-brand-icon {
+  width: 38px; height: 38px;
+  background: var(--gold);
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-family: var(--fd); font-size: .9rem;
+  color: var(--navy); font-weight: 700; flex-shrink: 0;
+  letter-spacing: 1px;
+}
+.sb-logo { font-family: var(--fd); font-size: .94rem; color: #fff; letter-spacing: 1.8px; line-height: 1.15; }
+.sb-sub  { font-size: .54rem; color: rgba(255,255,255,.3); letter-spacing: 2.5px; text-transform: uppercase; margin-top: 2px; }
+
+/* Nav section group headers */
+.sb-nav   { flex: 1; padding: 8px 0 14px; }
+.sb-group {
+  font-family: var(--fd); font-size: .52rem;
+  color: rgba(255,255,255,.28); letter-spacing: 2.5px;
+  text-transform: uppercase; padding: 16px 16px 4px;
+}
+/* Nav links */
+.sb-nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 16px;
+  font-family: var(--fd); font-size: .82rem;
+  color: rgba(255,255,255,.58); letter-spacing: .4px;
+  border-left: 3px solid transparent;
+  transition: all var(--tr);
+  white-space: nowrap;
+  margin: 1px 8px 1px 0;
+  border-radius: 0 var(--r) var(--r) 0;
+}
+.sb-nav a:hover { color: rgba(255,255,255,.92); background: rgba(255,255,255,.07); border-left-color: rgba(200,149,43,.5); }
+.sb-nav a.on    { color: var(--gold); background: rgba(200,149,43,.13); border-left-color: var(--gold); }
+.sb-ico { font-size: .88rem; width: 18px; text-align: center; flex-shrink: 0; }
+
+/* User info at bottom of sidebar */
+.sb-foot {
+  padding: 13px 16px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  font-size: .74rem; color: rgba(255,255,255,.34); flex-shrink: 0;
+}
+.sb-foot div:first-child { font-weight: 500; color: rgba(255,255,255,.6); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-foot div:last-child  { display: flex; align-items: center; gap: 10px; }
+.sb-foot a       { color: rgba(255,255,255,.34); transition: color var(--tr); }
+.sb-foot a:hover { color: var(--gold); }
+
+/* ── 4. MAIN AREA & TOPBAR ───────────────────────────────────── */
+/* Main content sits to the right of the fixed sidebar */
+.main { margin-left: var(--sw); flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+/* Sticky top bar */
+.topbar {
+  height: var(--hw);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+  position: sticky; top: 0; z-index: 300;
+  box-shadow: var(--sh); gap: 12px;
+}
+.topbar-l    { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.topbar-title { font-family: var(--fd); font-size: .96rem; color: var(--g900); letter-spacing: .4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-r    { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+/* Avatar circle showing user initials */
+.av {
+  width: 34px; height: 34px;
+  background: var(--navy-bg); border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--navy); font-family: var(--fd); font-size: .8rem;
+  flex-shrink: 0; border: 2px solid var(--border);
+}
+.topbar-user { font-size: .8rem; color: var(--g500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+
+/* Hamburger button — only visible on mobile */
+#sbToggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  color: var(--g700); padding: 7px; border-radius: var(--r);
+  transition: background var(--tr);
+  flex-shrink: 0; align-items: center; justify-content: center;
+  font-size: 1.2rem; line-height: 1;
+}
+#sbToggle:hover { background: var(--g100); }
+
+/* Dark overlay behind sidebar on mobile */
+.sb-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,20,40,.55); z-index: 450;
+  backdrop-filter: blur(2px);
+}
+
+/* ── 5. PAGE CONTENT ─────────────────────────────────────────── */
+.page-content { flex: 1; padding: 24px; }
+
+/* ── 6. STAT CARDS (Dashboard) ───────────────────────────────── */
+/* 4-column grid of summary stats on the dashboard */
+.stat-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 20px; }
+.sc {
+  background: var(--card-bg); border-radius: var(--r2);
+  padding: 18px 20px; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-width: 0;
+  box-shadow: var(--sh);
+  transition: box-shadow var(--tr), transform var(--tr);
+  position: relative; overflow: hidden;
+}
+/* Coloured left accent strip */
+.sc::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%; background: var(--navy);
+  border-radius: var(--r2) 0 0 var(--r2);
+}
+.sc:hover { box-shadow: var(--sh2); transform: translateY(-1px); }
+.sc.gd::before { background: var(--gold); }
+.sc.gr::before { background: var(--green); }
+.sc.rd::before { background: var(--red); }
+.sc-n { font-family: var(--fd); font-size: 2rem; color: var(--g900); line-height: 1; }
+.sc-l { font-size: .63rem; color: var(--g500); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+.sc-i { font-size: 2.2rem; opacity: .1; flex-shrink: 0; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+/* ── 7. QUICK ACTIONS ────────────────────────────────────────── */
+/* Row of shortcut buttons on the dashboard */
+.quick-actions {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 20px; padding: 14px 18px;
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--r2); box-shadow: var(--sh);
+}
+
+/* Dashboard 2-column grid */
+.dash-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 20px; align-items: start; }
+
+/* ── 8. TABLE WIDGET ─────────────────────────────────────────── */
+/* Card wrapper for data tables */
+.tw {
+  background: var(--card-bg); border-radius: var(--r2);
+  border: 1px solid var(--border); overflow: hidden; box-shadow: var(--sh);
+}
+.tw-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  gap: 10px; flex-wrap: wrap; background: var(--g50);
+}
+.tw-title { font-family: var(--fd); font-size: .92rem; color: var(--g900); letter-spacing: .4px; }
+
+/* Data table */
+.at { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.at thead th {
+  background: var(--g50);
+  font-family: var(--fd); font-size: .58rem; color: var(--g500);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 11px 14px; text-align: left;
+  border-bottom: 2px solid var(--border); white-space: nowrap;
+}
+.at td { padding: 11px 14px; border-bottom: 1px solid var(--g100); vertical-align: middle; }
+.at tr:last-child td { border-bottom: none; }
+.at tr:hover td { background: var(--g50); }
+.at-empty { text-align: center !important; padding: 32px 14px !important; color: var(--g400); font-size: .84rem; }
+.at-empty a { color: var(--gold); text-decoration: underline; }
+
+/* Text size helpers for table cells */
+.ts  { font-size: .85rem; font-weight: 600; color: var(--g900); }
+.ts2 { font-size: .76rem; color: var(--g500); margin-top: 2px; }
+
+/* Row of action buttons (edit, delete, view) in table cells */
+.act { display: flex; gap: 5px; align-items: center; }
+.ab { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: var(--r); border: none; cursor: pointer; font-size: .82rem; transition: all var(--tr); text-decoration: none; flex-shrink: 0; }
+.ae  { background: var(--navy-bg); color: var(--navy); }
+.ae:hover  { background: var(--navy); color: #fff; }
+.ad  { background: var(--red-bg);   color: var(--red); }
+.ad:hover  { background: var(--red); color: #fff; }
+.av2 { background: var(--gold-bg);  color: var(--gold-dk); }
+.av2:hover { background: var(--gold); color: var(--navy); }
+.ab-ok { background: var(--green-bg); color: var(--green); }
+.ab-ok:hover { background: var(--green); color: #fff; }
+
+/* ── 9. FORM CARD & INPUTS ───────────────────────────────────── */
+/* White card wrapping add/edit forms */
+.fc {
+  background: var(--card-bg); border-radius: var(--r2);
+  border: 1px solid var(--border); padding: 24px 28px; box-shadow: var(--sh);
+}
+.fc-title {
+  font-family: var(--fd); font-size: 1rem; color: var(--g900);
+  margin-bottom: 20px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--gold);
+}
+/* Form group = label + input pair */
+.fg { margin-bottom: 16px; }
+.fl {
+  display: block;
+  font-family: var(--fd); font-size: .6rem;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--g600); margin-bottom: 6px;
+}
+/* Standard form input */
+.fi {
+  width: 100%; padding: 9px 13px;
+  border: 1.5px solid var(--border2); border-radius: var(--r);
+  font-family: var(--fb); font-size: .87rem;
+  color: var(--g900); background: var(--white); outline: none;
+  transition: border-color var(--tr), box-shadow var(--tr);
+  -webkit-appearance: none;
+}
+.fi:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(28,53,87,.08); }
+.fi::placeholder { color: var(--g400); }
+select.fi   { cursor: pointer; }
+textarea.fi { resize: vertical; min-height: 90px; }
+
+/* Two/three column form rows */
+.fr  { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fr3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* ── 10. BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--fd); font-size: .78rem;
+  letter-spacing: .7px; text-transform: uppercase;
+  padding: 9px 18px; border-radius: var(--r);
+  border: 2px solid transparent;
+  cursor: pointer; transition: all var(--tr);
+  text-decoration: none; white-space: nowrap; line-height: 1;
+}
+.btn-p   { background: var(--navy);  color: #fff;          border-color: var(--navy);  }
+.btn-p:hover  { background: var(--navy2); border-color: var(--navy2); }
+.btn-g   { background: var(--gold);  color: var(--navy);   border-color: var(--gold);  font-weight: 600; }
+.btn-g:hover  { background: var(--gold-lt); border-color: var(--gold-lt); }
+.btn-ok  { background: var(--green); color: #fff;           border-color: var(--green); }
+.btn-ok:hover { opacity: .88; }
+.btn-err { background: var(--red);   color: #fff;           border-color: var(--red);   }
+.btn-err:hover { opacity: .88; }
+.btn-o   { background: transparent;  color: var(--g600);    border-color: var(--border2); }
+.btn-o:hover  { border-color: var(--navy); color: var(--navy); }
+.btn-sm  { padding: 6px 12px; font-size: .7rem; }
+.btn-lg  { padding: 11px 24px; font-size: .86rem; }
+
+/* ── 11. ALERTS & NOTICES ────────────────────────────────────── */
+.alert {
+  padding: 11px 16px; border-radius: var(--r);
+  margin-bottom: 16px; font-size: .84rem;
+  border-left: 4px solid; line-height: 1.55;
+}
+.alert-ok   { background: var(--green-bg); color: #155228;      border-color: var(--green); }
+.alert-err  { background: var(--red-bg);   color: var(--red);   border-color: var(--red); }
+.alert-info { background: var(--navy-bg);  color: var(--navy);  border-color: var(--navy); }
+.alert-warn { background: var(--gold-bg);  color: var(--gold-dk); border-color: var(--gold); }
+
+/* ── 12. BADGES ──────────────────────────────────────────────── */
+/* Small status pills used in tables */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 100px; font-family: var(--fd); font-size: .58rem; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
+.b-ok { background: var(--green-bg); color: #155228; }
+.b-no { background: var(--g100);     color: var(--g500); }
+.b-gd { background: var(--gold-bg);  color: var(--gold-dk); }
+.b-nv { background: var(--navy-bg);  color: var(--navy); }
+.b-rd { background: var(--red-bg);   color: var(--red); }
+
+/* ── 13. BREADCRUMB ──────────────────────────────────────────── */
+.bc { display: flex; align-items: center; gap: 6px; margin-bottom: 18px; font-size: .72rem; color: var(--g400); font-family: var(--fd); letter-spacing: .4px; text-transform: uppercase; flex-wrap: wrap; }
+.bc a       { color: var(--g500); transition: color var(--tr); }
+.bc a:hover { color: var(--navy); }
+.bc span    { color: var(--g300); }
+
+/* ── 14. UPLOAD ZONE (CSV Import) ────────────────────────────── */
+.uz {
+  border: 2px dashed var(--border2); border-radius: var(--r2);
+  padding: 44px 20px; text-align: center;
+  cursor: pointer; transition: all var(--tr); background: var(--g50);
+}
+.uz:hover, .uz.dv { border-color: var(--gold); background: var(--gold-bg); }
+.uz-ico  { font-size: 2.4rem; margin-bottom: 12px; }
+.uz-lbl  { font-family: var(--fd); font-size: .9rem; color: var(--g900); }
+.uz-hint { font-size: .75rem; color: var(--g500); margin-top: 6px; }
+
+/* ── 15. TABS ────────────────────────────────────────────────── */
+.tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 20px; gap: 2px; flex-wrap: wrap; }
+.tab-btn {
+  font-family: var(--fd); font-size: .72rem; letter-spacing: .7px; text-transform: uppercase;
+  padding: 9px 16px; border: none; background: none; cursor: pointer;
+  color: var(--g500); border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all var(--tr);
+  border-radius: var(--r) var(--r) 0 0;
+}
+.tab-btn:hover { color: var(--g700); background: var(--g100); }
+.tab-btn.on    { color: var(--navy); border-bottom-color: var(--gold); }
+.tab-pane      { display: none; }
+.tab-pane.on   { display: block; }
+
+/* ── 16. RICH TEXT EDITOR ────────────────────────────────────── */
+/* Used on Announcements and Pages edit forms */
+.rte-bar {
+  display: flex; flex-wrap: wrap; gap: 2px;
+  padding: 6px 8px; background: var(--g50);
+  border: 1.5px solid var(--border2); border-bottom: none;
+  border-radius: var(--r) var(--r) 0 0;
+}
+.rte-btn { padding: 4px 9px; border: none; background: transparent; border-radius: 5px; cursor: pointer; font-size: .8rem; color: var(--g700); transition: background var(--tr); }
+.rte-btn:hover { background: var(--g200); }
+.rte {
+  min-height: 160px; padding: 12px;
+  border: 1.5px solid var(--border2);
+  border-radius: 0 0 var(--r) var(--r);
+  outline: none; font-family: var(--fb); font-size: .88rem; line-height: 1.7;
+  background: var(--white);
+}
+.rte:focus { border-color: var(--navy); }
+
+/* ── 17. SETTINGS PAGE ───────────────────────────────────────── */
+/* Each setting displayed as a label → input row */
+.sg { margin-bottom: 28px; }
+.sr { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: start; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.sr:last-child { border: none; }
+.sr-lbl { font-family: var(--fd); font-size: .76rem; color: var(--g900); }
+.sr-key { font-size: .66rem; color: var(--g400); margin-top: 3px; }
+
+/* ── 18. INFO BOX ────────────────────────────────────────────── */
+/* Gold highlighted info block (used in import page for instructions) */
+.info-box {
+  background: var(--gold-bg);
+  border: 1px solid rgba(200,149,43,.22);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--r);
+  padding: 12px 16px; font-size: .84rem;
+  color: var(--gold-dk); margin-bottom: 16px; line-height: 1.65;
+}
+
+/* ── 19. RESPONSIVE BREAKPOINTS ──────────────────────────────── */
+
+/* 1280px — slightly narrower screen */
+@media (max-width: 1280px) {
+  .dash-grid { grid-template-columns: 1.5fr 1fr; }
+}
+
+/* 1080px — collapse dashboard to single column */
+@media (max-width: 1080px) {
+  .dash-grid { grid-template-columns: 1fr; }
+  .stat-row  { grid-template-columns: repeat(4,1fr); }
+}
+
+/* 900px — 2-column stat row */
+@media (max-width: 900px) {
+  .stat-row { grid-template-columns: repeat(2,1fr); gap: 12px; }
+  .fr3 { grid-template-columns: 1fr 1fr; }
+  .sc-i { display: none; }
+}
+
+/* 768px — sidebar becomes off-canvas drawer */
+@media (max-width: 768px) {
+  /* Hide sidebar off-screen by default */
+  .sb { transform: translateX(-100%); box-shadow: none; }
+  /* Slide in when .open class added by JS */
+  .sb.open { transform: translateX(0); box-shadow: 8px 0 40px rgba(0,0,0,.28); }
+  .sb-overlay.open { display: block; }
+  /* Remove left margin so content fills full width */
+  .main { margin-left: 0; }
+  /* Show hamburger toggle button */
+  #sbToggle { display: flex; }
+
+  .topbar   { padding: 0 14px; }
+  .topbar-user  { display: none; }   /* hide username on small screens */
+  .topbar-title { font-size: .88rem; }
+
+  .stat-row { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .sc       { padding: 14px 16px; }
+  .sc-n     { font-size: 1.7rem; }
+
+  .dash-grid { grid-template-columns: 1fr; }
+  .fr   { grid-template-columns: 1fr 1fr; }
+  .fr3  { grid-template-columns: 1fr; }
+  .sr   { grid-template-columns: 1fr; }
+
+  .page-content  { padding: 16px; }
+  .quick-actions { padding: 12px 14px; }
+  .fc  { padding: 18px 20px; }
+  .tw-head { padding: 12px 14px; }
+
+  /* Make wide tables scroll horizontally */
+  .tw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .at { min-width: 540px; }
+}
+
+/* 560px — compact everything for small phones */
+@media (max-width: 560px) {
+  .stat-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sc       { padding: 12px 14px; }
+  .sc-n     { font-size: 1.45rem; }
+  .sc-l     { font-size: .58rem; }
+
+  .page-content { padding: 12px; }
+  .fc   { padding: 14px 16px; }
+  .fr   { grid-template-columns: 1fr; }
+  .fr3  { grid-template-columns: 1fr; }
+
+  .topbar       { padding: 0 12px; }
+  .topbar-title { font-size: .82rem; }
+
+  /* Stack quick action buttons */
+  .quick-actions { padding: 10px; gap: 6px; }
+  .quick-actions .btn { flex: 1; min-width: calc(50% - 4px); justify-content: center; }
+
+  .tw-head { gap: 6px; padding: 10px 12px; }
+  .at thead th { padding: 9px 10px; font-size: .54rem; }
+  .at td       { padding: 9px 10px; font-size: .82rem; }
+
+  .btn    { font-size: .72rem; padding: 7px 12px; }
+  .btn-sm { font-size: .65rem; padding: 5px 9px; }
+  .btn-lg { padding: 10px 18px; }
+
+  .bc     { font-size: .63rem; margin-bottom: 12px; }
+  .badge  { font-size: .54rem; padding: 2px 8px; }
+  .ab     { width: 28px; height: 28px; font-size: .76rem; }
+
+  .tabs    { gap: 0; }
+  .tab-btn { padding: 8px 10px; font-size: .67rem; }
+  .sr { gap: 10px; }
+}
+
+/* 380px — very small phones */
+@media (max-width: 380px) {
+  .stat-row { gap: 6px; }
+  .sc-n { font-size: 1.3rem; }
+  .page-content { padding: 10px; }
+  .topbar { padding: 0 10px; }
+}

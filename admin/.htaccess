@@ -1,0 +1,14 @@
+# Admin section .htaccess
+RewriteEngine On
+RewriteBase /rnsp2/admin/
+
+# Skip real files and directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# /admin/login → admin/login.php (clean URL)
+RewriteRule ^login/?$ login.php [L]
+RewriteRule ^dashboard/?$ dashboard.php [L]
+RewriteRule ^([a-z0-9\-_]+)/?$ $1.php [L]
+

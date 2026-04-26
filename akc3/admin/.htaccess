@@ -1,0 +1,12 @@
+# AKC3 Admin .htaccess
+RewriteEngine On
+RewriteBase /rnsp2/akc3/admin/
+
+# Skip real files and directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^login/?$ login.php [L]
+RewriteRule ^dashboard/?$ dashboard.php [L]
+RewriteRule ^([a-z0-9\-]+)/?$ $1.php [L]
